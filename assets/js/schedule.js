@@ -1,4 +1,4 @@
-// ==================== DOM ELEMENTS ====================
+
 const btnOpen = document.querySelector(".btn-add-service");
 const modal = document.querySelector(".custome-background");
 const btnCancel = document.querySelector("#custome-button-book-course button:first-child");
@@ -14,19 +14,41 @@ const selectTime = document.getElementById("selectTime");
 const errorCourse = document.querySelector(".error-course");
 const errorTime = document.querySelector(".error-selectime");
 
-// ==================== STATE ====================
+const deleteModal = document.getElementById("deleteModal");
+const btnCancelDelete = document.getElementById("btnCancelDelete");
+const btnConfirmDelete = document.getElementById("btnConfirmDelete");
+
+let deleteId = null;
+
+function openDeleteModal(id) {
+    deleteId = id;
+    deleteModal.classList.remove("hidden");
+}
+
+function closeDeleteModal() {
+    deleteModal.classList.add("hidden");
+    deleteId = null;
+}
+
+btnCancelDelete.onclick = closeDeleteModal;
+
+deleteModal.onclick = (e) => {
+    if (e.target === deleteModal) closeDeleteModal();
+};
+
+
 const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 let editingId = null;
 
 const ITEMS_PER_PAGE = 5;
 let currentPage = 1;
 
-// ==================== AUTH GUARD ====================
+
 if (!currentUser) {
     window.location.href = "../../pages/auth/login.html";
 }
 
-// ==================== SAMPLE DATA ====================
+
 function initSampleData() {
     const existing = JSON.parse(localStorage.getItem("schedules"));
     if (existing && existing.length > 0) return;
@@ -44,7 +66,7 @@ function initSampleData() {
     localStorage.setItem("schedules", JSON.stringify(sampleData));
 }
 
-// ==================== MODAL ====================
+
 function openModal() {
     modal.classList.add("active");
     header.classList.add("hidden");
@@ -66,7 +88,7 @@ btnOpen.onclick = openModal;
 btnCancel.onclick = (e) => { e.preventDefault(); closeModal(); };
 modal.onclick = (event) => { if (event.target === modal) closeModal(); };
 
-// ==================== VALIDATION ====================
+
 function showError(input, error, message) {
     input.classList.add("input-error");
     input.classList.remove("input-success");
@@ -113,7 +135,7 @@ function validateTime() {
 selectCourse.addEventListener("change", validateCourse);
 selectTime.addEventListener("change", validateTime);
 
-// ==================== RENDER ====================
+
 function renderSchedulesData(schedule) {
     const tableRow = document.createElement("tr");
     tableRow.innerHTML = `
@@ -132,7 +154,7 @@ function renderSchedulesData(schedule) {
     tableBody.appendChild(tableRow);
 }
 
-// ==================== PAGINATION ====================
+
 function renderPagination(totalItems) {
     const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
 
@@ -147,7 +169,7 @@ function renderPagination(totalItems) {
 
     if (totalPages <= 1) return;
 
-    // Nút Previous
+
     const prevBtn = document.createElement("button");
     prevBtn.textContent = "«";
     prevBtn.classList.add("page-btn");
@@ -155,7 +177,7 @@ function renderPagination(totalItems) {
     prevBtn.onclick = () => { currentPage--; loadSchedules(); };
     pagination.appendChild(prevBtn);
 
-    // Các nút số trang
+
     for (let i = 1; i <= totalPages; i++) {
         const pageBtn = document.createElement("button");
         pageBtn.textContent = i;
@@ -165,7 +187,7 @@ function renderPagination(totalItems) {
         pagination.appendChild(pageBtn);
     }
 
-    // Nút Next
+
     const nextBtn = document.createElement("button");
     nextBtn.textContent = "»";
     nextBtn.classList.add("page-btn");
@@ -188,7 +210,7 @@ function loadSchedules() {
     renderPagination(totalItems);
 }
 
-// ==================== SUBMIT FORM ====================
+
 formBookWorkout.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -202,7 +224,7 @@ formBookWorkout.addEventListener("submit", (event) => {
 
     let schedules = JSON.parse(localStorage.getItem("schedules")) || [];
 
-    // Kiểm tra trùng lịch (chỉ khi thêm mới)
+
     if (editingId === null) {
         const isDuplicate = schedules.some(schedule =>
             schedule.email === currentUser.email &&
@@ -226,7 +248,7 @@ formBookWorkout.addEventListener("submit", (event) => {
         };
 
         schedules.push(newSchedule);
-        // Chuyển đến trang cuối để thấy bản ghi vừa thêm
+
         currentPage = Math.ceil(schedules.length / ITEMS_PER_PAGE);
     } else {
         const index = schedules.findIndex(s => s.id === editingId);
@@ -242,7 +264,7 @@ formBookWorkout.addEventListener("submit", (event) => {
     closeModal();
 });
 
-// ==================== EDIT / DELETE ====================
+
 tableBody.addEventListener("click", (event) => {
     const editBtn = event.target.closest(".edit-btn-schedule");
     const deleteBtn = event.target.closest(".delete-btn-schedule");
@@ -259,24 +281,30 @@ tableBody.addEventListener("click", (event) => {
         openModal();
     }
 
-    if (deleteBtn) {
-        const id = deleteBtn.dataset.id;
-        const isConfirm = confirm("Bạn có chắc muốn xóa lịch tập này không?");
-        if (!isConfirm) return;
-
-        const index = schedules.findIndex(s => s.id === id);
-        if (index !== -1) {
-            schedules.splice(index, 1);
-            localStorage.setItem("schedules", JSON.stringify(schedules));
-
-            // Về trang trước nếu trang hiện tại không còn dữ liệu
-            const totalPages = Math.ceil(schedules.length / ITEMS_PER_PAGE);
-            if (currentPage > totalPages) currentPage = totalPages || 1;
-
-            loadSchedules();
-        }
-    }
+   if (deleteBtn) {
+    const id = deleteBtn.dataset.id;
+    openDeleteModal(id);
+}
 });
+
+btnConfirmDelete.onclick = () => {
+    if (!deleteId) return;
+
+    let schedules = JSON.parse(localStorage.getItem("schedules")) || [];
+    const index = schedules.findIndex(s => s.id === deleteId);
+
+    if (index !== -1) {
+        schedules.splice(index, 1);
+        localStorage.setItem("schedules", JSON.stringify(schedules));
+
+        const totalPages = Math.ceil(schedules.length / ITEMS_PER_PAGE);
+        if (currentPage > totalPages) currentPage = totalPages || 1;
+
+        loadSchedules();
+    }
+
+    closeDeleteModal();
+};
 
 
 initSampleData();

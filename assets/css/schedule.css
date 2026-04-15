@@ -242,3 +242,45 @@ text-decoration:none;
     opacity: 0.35;
     cursor: not-allowed;
 }
+.delete-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.delete-modal.hidden {
+  display: none;
+}
+
+.delete-modal-content {
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  width: 320px;
+  text-align: center;
+}
+
+.delete-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#btnConfirmDelete {
+  background: #e53935;
+  color: #fff;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 4px;
+}
+
+#btnCancelDelete {
+  background: #ccc;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 4px;
+}
