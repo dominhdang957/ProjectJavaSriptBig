@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Management</title>
+<link rel="stylesheet" href="../../assets/css/schedule.css">
+</head>
+
+<body>
+
+<header class="header">
+    <h2 class="logo">GYM MANAGEMENT</h2>
+
+    <nav>
+        <ul class="nav">
+            <li><a href="../../index.html">Trang chủ</a></li>
+            <li><a href="../../pages/admin/adminmanager.html">Lịch tập</a></li>
+            <li class="hidden"></li>
+        </ul>
+    </nav>
+</header>
+
+ <main class="main">
+        <div class="page-header">
+            <h1 class="page-title">Quản lý Lịch Tập</h1>
+            <button class="btn-primary btn-add-service">Đặt lịch mới</button>
+        </div>
+
+        <section class="table-section">
+            <table class="service-table">
+                <thead>
+                    <tr>
+                        <th>Lớp học</th>
+                        <th>Ngày tập</th>
+                        <th>Khung giờ</th>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="table-body">
+                    
+
+                </tbody>
+            </table>
+        </section>
+        <section class="custome-background" >
+            <form id="form-getbook" autocomplete="off">
+                <h2 class="title-form">Đặt lịch mới</h2>
+                <label for="selectCourse">Lớp học</label>
+                <select class="custome-option" name="selectCourse" id="selectCourse">
+                    <option value="" selected >Chọn lớp học</option>
+                    <option value="Gym">Gym</option>
+                    <option value="Yoga">Yoga</option>
+                    <option value="Zumba">Zumba</option>
+                </select>
+                    <p class="error-course error hidden"></p>
+                <label for="selectTime">Khung giờ</label>
+                <select class="custome-option" name="selectTime" id="selectTime">
+                    <option value="" selected>Chọn khung giờ</option>
+                    <option class="custome-option" value="7:00 - 9:00">7:00 - 9:00</option>
+                    <option class="custome-option" value="9:00 - 11:00">9:00 - 11:00</option>
+                    <option class="custome-option" value="13:00 - 16:00">13:00 - 16:00</option>
+                    <option class="custome-option" value="16:00 - 18:00">16:00 - 18:00</option>
+                    <option class="custome-option" value="18:00 - 20:00">18:00 - 20:00</option>
+                </select>
+                    <p class="error-selectime error hidden"></p>
+                <div id="custome-button-book-course"> 
+                    <button type="button">Hủy</button>
+                    <button type="submit">Lưu</button>
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+<script src="../../assets/js/schedule.js"></script>
+</body>
+</html>

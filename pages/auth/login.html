@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body >
+    <section>
+      <div class="body-login-div">
+         <form id="form-login">
+        <h2>Đăng nhập</h2>
+         <section class="register-section">
+            <label for="email">Email</label>
+            <input type="email" id="login-email" class="custome-input login-input-email" name="email" autocomplete="off">
+            <p class="hidden" id="error-email-login">     </p>
+         </section>
+         <section class="register-section">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="login-password" class="custome-input login-input-password" name="password">
+            <p class="hidden" id="error-password-login">  </p>
+         </section>
+         <div>
+            <button id="btn-login" formnovalidate>Đăng nhập </button>
+         </div>
+         <div >
+            <a id="have-account" class="anchor" href="#">Chưa có tài khoản?</a>
+            <a id="login-quick" class="anchor" href="./register.html">Đăng ký ngay</a>
+         </div>
+
+    </form>
+      </div>
+    </section>
+    <script src="../../assets/js/login.js"></script>
+</body>
+</html>

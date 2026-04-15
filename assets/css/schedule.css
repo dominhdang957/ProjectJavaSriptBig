@@ -1,0 +1,244 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#1e293b;
+color:white;
+padding:15px 60px;
+}
+
+.nav{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+.nav a{
+color:white;
+text-decoration:none;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    background: white;
+    
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 22px;
+}
+.hidden {
+    display: none !important;
+}
+
+.input-error{
+    border:2px solid #ef4444 !important;
+    outline:none;
+}
+
+.input-success{
+    border:2px solid #22c55e !important;
+    outline:none;
+}
+
+.error{
+    color:#ef4444;
+    font-size:13px;
+}
+
+.success{
+    color:#22c55e;
+    font-size:13px;
+}
+
+.btn-primary {
+    padding: 8px 15px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    border-radius: 6px;
+}
+
+.btn-primary:hover {
+    background: #2563eb;
+}
+.table-section {
+    box-shadow: 3px 0 2px  rgba(0, 0, 0, 0.568);
+}
+
+
+.service-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.service-table thead {
+   box-shadow: 5px 1px  2px rgba(0, 0, 0, 0.3);
+   border-radius: 4px;
+}
+
+
+
+.service-table th,
+.service-table td {
+    padding: 12px;
+    text-align: left;
+}
+
+.custome-background{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;             
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+
+.custome-background.active{
+    display: flex;
+}
+
+
+#form-getbook{
+    width: 420px;
+    background: #ffffff;
+    padding: 28px 32px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: popup .25s ease;
+}
+#form-getbook h2{
+    margin-bottom: 10px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+#form-getbook label{
+    font-weight: 600;
+    font-size: 14px;
+}
+
+
+.custome-option{
+    height: 42px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    padding: 0 12px;
+    font-size: 14px;
+    outline: none;
+    transition: .2s;
+    background: #fff;
+}
+
+.custome-option:focus{
+    border-color: #4c8bf5;
+    box-shadow: 0 0 0 3px rgba(76,139,245,.2);
+}
+
+
+#custome-button-book-course{
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+
+#custome-button-book-course button:first-child{
+    background: #3e93dd43;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+#custome-button-book-course button:last-child{
+    background: #4c8bf5;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+.custome-btn-schedule div {
+    display: flex;
+    gap: 1rem;
+}
+.edit-btn-schedule {
+    color: rgba(0, 0, 255, 0.433);
+    border: none;
+    font-weight: lighter;
+}
+
+.delete-btn-schedule {
+    color: #eb0c0c;
+    border: none;
+    font-weight: lighter;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 20px 0;
+}
+
+.page-btn {
+    min-width: 36px;
+    height: 36px;
+    border: 0.5px solid var(--color-border-secondary, #cbd5e1);
+    background: white;
+    color: #1e293b;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 10px;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-btn:hover:not(:disabled) {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.page-btn.active {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+    font-weight: 500;
+}
+
+.page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}

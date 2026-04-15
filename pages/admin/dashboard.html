@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2 class="sidebar-title">Admin Dashboard</h2>
+
+        <nav class="sidebar-nav">
+            <ul class="menu">
+                <li class="menu-item "><a href="./adminmanager.html" class="menu-link">Quản lý lịch</a></li>
+                <li class="menu-item active"><a href="./dashboard.html" class="menu-link">Quản lý dịch vụ</a></li>
+                <li class="menu-item"><a href="../../index.html" class="menu-link">Trang chủ</a></li>
+                <li class="menu-item logout"><a href="../auth/login.html" class="menu-link btn-logout">Đăng xuất</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <div class="page-header">
+            <h1 class="page-title">Quản lý Dịch vụ</h1>
+            <button class="btn-primary btn-add-service">Thêm dịch vụ mới</button>
+        </div>
+
+        <section class="table-section">
+            <table class="service-table">
+                <thead>
+                    <tr>
+                        <th>Tên dịch vụ</th>
+                        <th>Mô tả</th>
+                        <th>Hình ảnh</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="table-body-form">
+                    <tr>
+                        <td>Gym</td>
+                        <td>Tập luyện với các thiết bị hiện đại</td>
+                        <td><img src="../../assets/images/gym.jpg" class="custome-img" alt="gym"></td>
+                        <td> 
+                            <div>
+                                <button class="btn-edit-course">Sửa</button>
+                                <button class="btn-delete-course">Xóa</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Yoga</td>
+                        <td>Thư giãn và cân bằng tâm trí</td>
+                        <td><img src="../../assets/images/yoga.jpg" class="custome-img" alt="yoga"></td>
+                        <td> 
+                            <div>
+                                <button class="btn-edit-course">Sửa</button>
+                                <button class="btn-delete-course">Xóa</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Zumba</td>
+                        <td>Đốt cháy calories với những điệu nhảy sôi động</td>
+                        <td><img src="../../assets/images/7ef967fae24731f1d342cc2c22dbd1e6701e6e6e.png" class="custome-img" alt="calis"></td>
+                        <td> 
+                            <div>
+                                <button class="btn-edit-course">Sửa</button>
+                                <button class="btn-delete-course">Xóa</button>
+                            </div>
+                        </td>
+                    </tr>
+
+
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <div class="modal" id="modal-add-service">
+
+        <div class="modal-content">
+            <h3>Thêm dịch vụ mới</h3>
+
+            <form>
+
+                <label>Tên dịch vụ</label>
+                <input type="text" placeholder="Tên dịch vụ">
+
+                <label>Mô tả</label>
+                <textarea placeholder="Mô tả"></textarea>
+
+                <label>URL Hình ảnh</label>
+                <input type="text" placeholder="URL hình ảnh">
+
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel">Hủy</button>
+                    <button type="submit" class="btn-save">Lưu</button>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+    
+
+</div>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

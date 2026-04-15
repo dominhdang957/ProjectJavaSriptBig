@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý lịch tập</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+ 
+<div class="layout">
+ 
+    <aside class="sidebar">
+        <h2 class="sidebar-title">Admin Dashboard</h2>
+        <nav class="sidebar-nav">
+            <ul class="menu">
+                <li class="menu-item active"><a href="./adminmanager.html" class="menu-link">Quản lý lịch</a></li>
+                <li class="menu-item"><a href="./dashboard.html" class="menu-link">Quản lý dịch vụ</a></li>
+                <li class="menu-item"><a href="../../index.html" class="menu-link">Trang chủ</a></li>
+                <li class="menu-item logout"><a href="../auth/login.html" class="menu-link">Đăng xuất</a></li>
+            </ul>
+        </nav>
+    </aside>
+ 
+    <main class="main">
+        <div class="page-header">
+            <h1 class="page-title">Thống kê lịch tập</h1>
+        </div>
+ 
+     
+        <div class="stats-grid" id="stats-grid">
+
+        </div>
+ 
+        <div class="chart-section">
+            <h2>Thống kê lịch tập</h2>
+            <div class="chart-wrapper">
+                <canvas id="scheduleChart"></canvas>
+            </div>
+        </div>
+ 
+      
+        <div class="filter-section">
+            <h2>Bộ lọc</h2>
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Lớp học</label>
+                    <select id="filter-course">
+                        <option value="">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Email</label>
+                    <input type="text" id="filter-email" placeholder="Tìm theo email">
+                </div>
+                <div class="filter-group">
+                    <label>Ngày</label>
+                    <input type="date" id="filter-date">
+                </div>
+                <button class="btn-reset-filter" id="btn-reset-filter">Xóa bộ lọc</button>
+            </div>
+        </div>
+ 
+        <div class="table-section">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Lớp học</th>
+                        <th>Ngày tập</th>
+                        <th>Khung giờ</th>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="schedule-tbody">
+                </tbody>
+            </table>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </main>
+</div>
+ 
+
+<div class="modal" id="modal-edit">
+    <div class="modal-content">
+        <h3>Sửa lịch tập</h3>
+        <label>Lớp học</label>
+        <select id="edit-course"></select>
+        <label>Ngày tập</label>
+        <input type="date" id="edit-date">
+        <label>Khung giờ</label>
+        <input type="text" id="edit-time" placeholder="VD: 14:00 - 16:00">
+        <label>Họ tên</label>
+        <input type="text" id="edit-name">
+        <label>Email</label>
+        <input type="email" id="edit-email">
+        <div class="modal-buttons">
+            <button class="btn-cancel" id="edit-cancel">Hủy</button>
+            <button class="btn-save" id="edit-save">Lưu</button>
+        </div>
+    </div>
+</div>
+ 
+
+<div class="modal" id="modal-delete">
+    <div class="modal-content">
+        <h3>Xác nhận xóa</h3>
+        <p>Bạn có chắc chắn muốn xóa lịch tập này?</p>
+        <div class="modal-buttons">
+            <button class="btn-cancel" id="delete-cancel">Hủy</button>
+            <button class="btn-delete-confirm" id="delete-confirm">Xóa</button>
+        </div>
+    </div>
+</div>
+ <script src="../../assets/js/adminschedule.js"></script>
+</body>
+</html>
